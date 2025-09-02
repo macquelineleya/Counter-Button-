@@ -1,23 +1,16 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react"; // we need this to use state
 
 function App() {
+  const [count, setCount] = useState(0); // count = number, setCount = function to change it
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>Counter Example </h1>
+      <p>The current count is: {count}</p>
+
+      <button onClick={() => setCount(count + 1)}>
+        Click me to increase
+      </button>
     </div>
   );
 }
